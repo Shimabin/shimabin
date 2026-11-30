@@ -2657,6 +2657,139 @@ body{background:#123548;}
 .home-ov .goal-mini{margin:0;background:rgba(251,247,236,.95);box-shadow:0 6px 18px rgba(8,40,70,.22);}
 .home-ov .goal-mini.secret{background:linear-gradient(180deg,rgba(255,248,220,.94),rgba(251,233,176,.94));}
 .home-ov.bot .home-bar{position:static;}
+
+/* ver.188 ホーム：下にタブ、その上に「地図・荷物を積む・船」 */
+.home-ov.bot.hb2{bottom:calc(84px + env(safe-area-inset-bottom));}
+.home-act{display:grid;grid-template-columns:76px 1fr 76px;gap:10px;align-items:center;}
+.home-act .home-side{min-height:72px;font-size:13px;font-weight:700;}
+.home-act .home-side .ico{width:30px;height:30px;}
+.home-act .home-load{min-height:72px;font-size:20px;}
+.home-tabs{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;background:#f7f3e8;border-top:2px solid #e3c98a;padding:6px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 10px rgba(20,50,74,.15);}
+.home-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;padding:6px 0 4px;border-radius:12px;font:700 11px/1.2 var(--font-body);color:#4b6276;cursor:pointer;}
+.home-tabs button .ico{width:26px;height:26px;}
+.home-tabs button.on{background:rgba(224,163,58,.22);color:#b0701d;}
+.home-tabs button.off{opacity:.45;cursor:default;}
+
+/* ver.189 メインのボタン：おさえた青＋太いふちどり＋下に厚み */
+.btn-primary{background:#2a74c4;color:#fff;border:2.5px solid #3d3a36;border-radius:14px;font-weight:800;letter-spacing:.04em;
+  box-shadow:inset 0 -5px 0 #1d5592, inset 0 2px 0 rgba(255,255,255,.2);padding-bottom:13px;
+  text-shadow:0 1.5px 0 #3d3a36,1.5px 0 0 #3d3a36,-1.5px 0 0 #3d3a36,0 -1.5px 0 #3d3a36,1px 1px 0 #3d3a36,-1px 1px 0 #3d3a36,1px -1px 0 #3d3a36,-1px -1px 0 #3d3a36;}
+.btn-primary:hover:not(:disabled){background:#3a84d2;}
+.btn-primary:not(:disabled):active{background:#3a84d2;box-shadow:inset 0 -1px 0 #1d5592;transform:translateY(3px);}
+.app .mapv .mgo:hover:not(:disabled),.app .mapv .mgo:active{background:#3a84d2;}
+/* ver.189 下のタブ：どの画面でも表示。押すとアイコンが大きくなる */
+#tabNav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#f7f3e8;border-top:2px solid #e3c98a;padding:4px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 10px rgba(20,50,74,.15);}
+#tabNav[hidden]{display:none;}
+#tabNav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;border:none;background:none;padding:4px 0 2px;height:62px;font:700 11px/1.2 var(--font-body);color:#4b6276;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#tabNav button .ico{width:32px;height:32px;transition:transform .22s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;}
+#tabNav button.on{color:#2a74c4;}
+#tabNav button.on .ico{transform:scale(1.38) translateY(-3px);}
+#tabNav button:active .ico{transform:scale(1.5) translateY(-3px);}
+#tabNav button.off{opacity:.45;cursor:default;}
+.app.with-tabs [data-action="go-home"],.app.with-tabs [data-action="leave-shipyard"]{display:none!important;}
+.app.with-tabs:not(.at-home) .stage{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+.home-ov.bot.hb2{bottom:calc(76px + env(safe-area-inset-bottom));}
+.app.with-tabs .mapv{bottom:calc(64px + env(safe-area-inset-bottom));}
+.mapv .mcard{margin-bottom:10px;}
+.app .mapv .mgo{background:#2a74c4;color:#fff;border:2.5px solid #3d3a36;box-shadow:inset 0 -5px 0 #1d5592, inset 0 2px 0 rgba(255,255,255,.2);text-shadow:0 1.5px 0 #3d3a36,1.5px 0 0 #3d3a36,-1.5px 0 0 #3d3a36,0 -1.5px 0 #3d3a36;}
+/* ver.190 タブ：アイコン大きめ＋文字を重ねる。今いる画面だけカラー */
+#tabNav{background:rgba(247,243,232,.95);border-top:1px solid #e3d6b6;box-shadow:none;padding:2px 6px calc(4px + env(safe-area-inset-bottom));}
+#tabNav button{position:relative;height:58px;justify-content:center;padding:0;gap:0;}
+#tabNav button .ico{width:40px;height:40px;transform-origin:50% 60%;}
+#tabNav button span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:900 12.5px var(--font-body);color:#fffdf5;-webkit-text-stroke:4px #9aa3ab;paint-order:stroke fill;}
+#tabNav button.on span{-webkit-text-stroke-color:#3d3a36;}
+#tabNav button:not(.on) .ico{filter:grayscale(1);opacity:.55;}
+#tabNav button.on .ico{transform:scale(1.18) translateY(-3px);}
+#tabNav button:active .ico{transform:scale(1.3) translateY(-3px);}
+#tabNav button.off .ico{opacity:.35;}
+.home-ov.bot.hb2{bottom:calc(68px + env(safe-area-inset-bottom));}
+
+/* ver.192 ブレーカー（小窓・大嵐の配電盤と同じタッチ） */
+.deck-scene.bk2-scene{position:relative;height:auto;aspect-ratio:5/4;min-height:0;border-radius:12px;overflow:hidden;background:#6f97a8;border:3px solid #3d3a36;display:flex;align-items:center;justify-content:center;}
+.deck-scene.bk2-scene::before,.deck-scene.bk2-scene::after{content:none;}
+.bk2-row{display:flex;gap:6px;justify-content:center;width:100%;padding:0 8px 14px;box-sizing:border-box;}
+.bk2{flex:1;max-width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:10px;background:#5f8798;border:3px solid #4a7182;}
+.bk2-lamp{width:16px;height:16px;border-radius:50%;background:#3b5c6b;border:2.5px solid #2a4756;}
+.bk2.on .bk2-lamp{background:#f2b52e;border-color:#c48b14;}
+.bk2-sw{position:relative;width:40px;height:58px;border-radius:7px;background:#2a4756;border:2.5px solid #1d3540;padding:0;cursor:pointer;touch-action:none;}
+.bk2-sw b{position:absolute;left:5px;right:5px;height:22px;bottom:5px;border-radius:5px;background:#e8dcc0;border:2.5px solid #b9a77f;transition:bottom .12s;}
+.bk2.on .bk2-sw b{bottom:27px;background:#8cc485;border-color:#5f9a59;}
+.bk2.on .bk2-sw{cursor:default;}
+.bk2.off .bk2-sw{animation:bk2Hint 1.1s ease-in-out infinite;}
+@keyframes bk2Hint{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.bk2-lb{font:800 10.5px var(--font-body);color:#fffdf5;background:#2a4756;border-radius:6px;padding:2px 5px;white-space:nowrap;}
+.bk2-scene .hud-timer{z-index:6;}
+/* ver.191 いちばん下（タブの上）に横長の「港に戻る」 */
+#backBar{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:39;}
+#backBar[hidden]{display:none;}
+#backBar button{width:100%;height:46px;font-size:15px;border:2.5px solid #3d3a36;border-radius:14px;box-shadow:0 2px 6px rgba(20,50,74,.18);}
+.app.with-back:not(.at-home) .stage{padding-bottom:calc(140px + env(safe-area-inset-bottom));}
+.app.with-tabs.with-back .mapv{bottom:calc(120px + env(safe-area-inset-bottom));}
+/* ver.189 ホームの3つのボタン（デフォルメのイラスト） */
+.home-act{grid-template-columns:84px 1fr 84px;align-items:end;}
+.hb-ill{position:relative;border:none;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;transition:transform .15s;}
+.hb-ill:active,.hb-load:active{transform:scale(.94);}
+.hb-ill svg{display:block;filter:drop-shadow(0 3px 3px rgba(8,40,70,.3));overflow:visible;}
+.hb-ill.map svg{width:72px;height:72px;} .hb-ill.shp svg{width:84px;height:64px;}
+.hb-ill .lb{font:900 15px var(--font-body);color:#fffdf5;-webkit-text-stroke:5px #3d3a36;paint-order:stroke fill;margin-top:-10px;position:relative;}
+.hb-load{position:relative;border:none;background:none;padding:0;cursor:pointer;height:150px;-webkit-tap-highlight-color:transparent;transition:transform .15s;}
+.hb-load svg{position:absolute;left:0;right:0;top:0;width:100%;height:120px;filter:drop-shadow(0 3px 4px rgba(8,40,70,.3));overflow:visible;}
+.hb-load .t{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:900 27px var(--font-body);letter-spacing:.06em;color:#fffdf5;-webkit-text-stroke:8px #3d3a36;paint-order:stroke fill;}
+/* ver.188 船のバインダー */
+.bd-ov{position:absolute;inset:0;background:rgba(8,30,46,.45);z-index:50;animation:bdFade .2s ease-out;}
+@keyframes bdFade{from{opacity:0}}
+.binder{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-50%);background:#8a5a34;border-radius:22px;border:3px solid #5e3a1e;box-shadow:0 -6px 20px rgba(0,0,0,.35);padding:14px 12px 14px;box-sizing:border-box;max-width:460px;margin:0 auto;animation:bdUp .32s cubic-bezier(.2,.9,.3,1.1);}
+@keyframes bdUp{from{transform:translateY(60vh)}to{transform:translateY(-50%)}}
+.binder:before{content:"";position:absolute;inset:8px;border-radius:16px;border:2px dashed rgba(255,230,190,.25);pointer-events:none;}
+.bd-clip{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:150px;height:46px;background:#c9cfd4;border:3px solid #3d3a36;border-radius:12px 12px 8px 8px;z-index:3;}
+.bd-clip:before{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:44px;height:14px;border-radius:8px;background:#8b949b;border:2px solid #3d3a36;}
+.bd-clip:after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:6px;border-radius:3px;background:#e9edf0;}
+.bd-paper{position:relative;z-index:1;background:#fffdf5;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.3);padding:40px 14px 10px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background-image:repeating-linear-gradient(transparent 0 27px,#e8e0cc 27px 28px);background-position:0 18px;}
+.bd-paper h2{margin:0 0 8px;text-align:center;font:800 18px var(--font-body);color:#1d3d4d;letter-spacing:.1em;}
+.bd-sh{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px solid #e3c98a;position:relative;}
+.bd-sh .pic{position:relative;flex:0 0 50%;height:100px;background:#fff;padding:6px 6px 14px;box-sizing:border-box;box-shadow:0 2px 5px rgba(0,0,0,.25);transform:rotate(-2deg);}
+.bd-sh:nth-child(odd) .pic{transform:rotate(1.8deg);}
+.bd-sh .pic .ph{width:100%;height:100%;background:linear-gradient(#cfe7f3 0 58%,#6fa9cc 58% 100%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.bd-sh .pic svg{width:96%;height:auto;max-height:80px;margin-bottom:-4px;}
+.bd-sh .pic.small svg{width:64%;margin-bottom:10px;}
+.bd-sh .tape{position:absolute;left:50%;top:-8px;width:58px;height:18px;margin-left:-29px;background:rgba(236,214,160,.8);transform:rotate(-3deg);}
+.bd-sh .tx{flex:1;min-width:0;}
+.bd-sh .tx b{display:block;font:800 18px var(--font-body);color:#1d3d4d;}
+.bd-sh .tx small{display:block;font:700 11px var(--font-body);color:#b0701d;margin:1px 0 4px;}
+.bd-sh .tx p{margin:0 0 6px;font:600 11px/1.45 var(--font-body);color:#4b6276;}
+.bd-pick{position:relative;display:table;margin:2px auto 0;font:900 16px var(--font-body);color:#1d3d4d;padding:4px 8px;background:none;border:none;cursor:pointer;}
+.bd-pick:not(.on){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+.bd-pick.on{color:#d42a33;cursor:default;}
+.bd-pick svg{position:absolute;left:-12px;top:-2px;width:calc(100% + 24px);height:calc(100% + 2px);overflow:visible;pointer-events:none;}
+.bd-sh.none .pic{background:transparent;box-shadow:none;border:2px dashed #c9c0ac;transform:none;display:flex;align-items:center;justify-content:center;color:#b5ad9c;font:800 30px var(--font-body);padding:0;}
+.bd-sh.none .tx b{color:#9aa5ae;}
+.bd-end{margin-top:6px;text-align:center;padding:8px 0 4px;font:900 16px var(--font-body);color:#4b6276;letter-spacing:.3em;background:none;border:none;cursor:pointer;width:100%;}
+/* ver.188 航路図 */
+.mapv{position:absolute;inset:0;display:flex;flex-direction:column;background:#cfe9f5;color:#14324a;}
+.mapv .mhead{display:flex;justify-content:center;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;position:relative;}
+.mapv .mhead h2{margin:0;font:800 18px var(--font-body);letter-spacing:.06em;}
+.mapv .mback{position:absolute;left:12px;border:none;background:#fbf7ec;color:#14324a;font:700 13px var(--font-body);padding:7px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(20,50,74,.18);cursor:pointer;}
+.mapv .chart{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;}
+.mapv .chart svg{position:absolute;left:0;top:0;display:block;}
+.mapv .route .line{fill:none;stroke-width:3.4;stroke-dasharray:10 8;stroke-linecap:round;animation:mflow 1.4s linear infinite;}
+.mapv .route.sel .line{stroke-width:5;}
+.mapv .route.locked .line{stroke:#8a97a3!important;animation:none;opacity:.75;}
+@keyframes mflow{to{stroke-dashoffset:-36;}}
+.mapv .port-dot{stroke:#fff;stroke-width:2.5;}
+.mapv .lbl{font:800 13px var(--font-body);fill:#14324a;paint-order:stroke;stroke:#f6f1e1;stroke-width:4px;stroke-linejoin:round;}
+.mapv .lbl.big{font-size:15px;}
+.mapv .lbl.sm{font:600 10px var(--font-body);fill:#4b6276;}
+.mapv .lbl.sea{font:700 12px var(--font-body);fill:#4f86a8;stroke:none;letter-spacing:.4em;}
+.mapv .lbl.land{font:800 15px var(--font-body);fill:#9a8550;stroke:none;letter-spacing:.35em;}
+.mapv .mhud{position:absolute;right:10px;bottom:10px;}
+.mapv .mhud button{border:none;background:#fbf7ec;color:#14324a;font:700 12px var(--font-body);padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(20,50,74,.25);cursor:pointer;}
+.mapv .mtip{position:absolute;left:10px;bottom:12px;font-size:11px;color:#2c5873;background:rgba(251,247,236,.85);padding:5px 9px;border-radius:999px;transition:opacity .3s;}
+.mapv .mcard{margin:0 10px calc(10px + env(safe-area-inset-bottom));background:#fbf7ec;border-radius:18px;padding:10px 12px;box-shadow:0 -2px 18px rgba(20,50,74,.22);}
+.mapv .crow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px;}
+.mapv .crow h3{font:800 16px var(--font-body);margin:0;}
+.mapv .crow span{font:700 13px var(--font-body);color:#4b6276;}
+.mapv .mgo{width:100%;height:48px;border:none;border-radius:14px;background:#e0a33a;color:#3a2600;font:800 17px var(--font-body);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);cursor:pointer;}
+.mapv .mgo:disabled{background:#cfd6dc;color:#6c7a86;box-shadow:none;cursor:default;}
 .home-ov.bot .home-drill{margin-top:0;background:rgba(251,247,236,.92);box-shadow:0 4px 12px rgba(8,40,70,.25);}
 @container (max-height:760px){
   .hc-ship b{font-size:22px;} .home-card{padding:8px 12px;}
@@ -3092,6 +3225,10 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     ferris: function(){ var s='',i; for(i=0;i<6;i++){ var a=i*Math.PI/3; s+=icoN('M12 10 L'+(12+Math.cos(a)*7).toFixed(1)+' '+(10+Math.sin(a)*7).toFixed(1),'#7a8a96',1.1)+icoC((12+Math.cos(a)*7).toFixed(1),(10+Math.sin(a)*7).toFixed(1),1.8,['#d4513f','#e2b33f','#4f8ac9','#6fae6a','#d4513f','#e2b33f'][i],1); } return icoC(12,10,7,'none',1.6)+s+icoN('M12 10 L8 21 M12 10 L16 21 M6 21 H18'); },
     ticket: function(){ return icoP('M3 7 H21 V10 Q19 10 19 12 Q19 14 21 14 V17 H3 V14 Q5 14 5 12 Q5 10 3 10 Z','#e2b33f')+icoN('M15 7.5 V16.5','#8a5a2a',1.2)+icoN('M8 11 h4 M8 13.5 h3',ICO_K,1.4); },
     // ── 依頼・目標・成果 ──
+    map: function(){ return icoP('M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20 Z','#f3e7c8')+icoN('M9 4 V18 M15 6 V20','#b89d6a',1.1)+'<path d="M5.5 15.5 Q8 11 11 12.5 Q14 14 17 9.5" fill="none" stroke="#d4513f" stroke-width="1.5" stroke-dasharray="1.8 1.6" stroke-linecap="round"/>'+icoC(17.5,8.5,1.9,'#d4513f',1.1); },
+    home: function(){ return icoP('M2.5 11.5 L12 3.5 L21.5 11.5 Z','#d4513f')+icoR(5,11.5,14,9,'#f3efe5',0)+icoR(10,14.5,4,6,'#b98352',0); },
+    cap: function(){ return icoP('M4 13.5 Q4 6 12 6 Q20 6 20 13.5 Z','#fffdf5')+icoP('M4 13.5 H20 V15.5 H4 Z','#2a3f5a')+icoP('M5 15.5 Q12 20.5 19 15.5 Z','#2a3f5a')+icoC(12,11,2.2,'#f0c363',1.1)+icoN('M7 14.5 H17','#f0c363',1); },
+    pouch: function(){ return icoP('M7.5 8.5 Q3.5 13 4.5 17.5 Q5.5 21 12 21 Q18.5 21 19.5 17.5 Q20.5 13 16.5 8.5 Z','#c98a4a')+icoP('M8 8.5 Q7 5 9 4 L12 5.5 L15 4 Q17 5 16 8.5 Z','#d9a35f')+icoN('M7.5 8.6 H16.5','#7a4a22',2)+icoC(12,15,3.4,'#f0c363',1.2)+icoN('M10.6 13.4 L12 15 L13.4 13.4 M12 15 V17.3 M10.7 15.8 H13.3','#7a4a22',1); },
     target: function(){ return icoC(12,12,9,'#fff')+icoC(12,12,6,'#d4513f')+icoC(12,12,3,'#fff')+icoC(12,12,1,ICO_K,0); },
     clipboard: function(){ return icoR(5,4.5,14,17,'#c9955c',1.5)+icoR(7,7,10,12.5,'#fff8e6',0.5)+icoR(9,3,6,3,'#7a8a96',1)+icoN('M9 11 h6 M9 14 h6 M9 17 h4',ICO_K,1.2); },
     handshake: function(){ return "<path d=\"M2.01 4.97 C1.82 5.55 1.33 7.19 1.21 8.32 C1.09 9.46 1.17 11.09 1.29 11.76 C1.41 12.43 1.70 12.21 1.93 12.32 C2.15 12.43 2.29 12.25 2.65 12.40 C3.01 12.55 3.71 13.13 4.09 13.20 C4.46 13.27 4.62 12.87 4.89 12.80 C5.15 12.73 5.38 12.67 5.69 12.80 C5.99 12.93 6.38 13.49 6.72 13.60 C7.07 13.71 7.51 13.43 7.76 13.44 C8.02 13.45 8.08 13.53 8.24 13.68 C8.40 13.83 8.64 14.13 8.72 14.32 C8.80 14.50 8.55 14.65 8.72 14.80 C8.90 14.94 9.48 14.98 9.76 15.20 C10.04 15.41 10.29 15.82 10.40 16.08 C10.51 16.33 10.27 16.54 10.40 16.72 C10.53 16.89 11.03 16.76 11.20 17.12 C11.37 17.48 11.17 18.47 11.44 18.87 C11.71 19.27 12.55 19.53 12.80 19.51 C13.05 19.50 12.97 19.03 12.96 18.79 C12.95 18.55 12.89 18.33 12.72 18.08 C12.55 17.82 12.03 17.46 11.92 17.28 C11.81 17.09 12.00 17.01 12.08 16.96 C12.16 16.90 12.04 16.70 12.40 16.96 C12.76 17.21 13.84 18.24 14.24 18.47 C14.64 18.71 14.65 18.49 14.80 18.39 C14.94 18.30 15.08 18.08 15.12 17.92 C15.16 17.76 15.36 17.80 15.04 17.44 C14.72 17.08 13.49 16.12 13.20 15.76 C12.91 15.40 13.19 15.34 13.28 15.28 C13.37 15.21 13.33 15.04 13.76 15.36 C14.18 15.68 15.38 16.89 15.84 17.20 C16.29 17.50 16.28 17.34 16.48 17.20 C16.68 17.05 16.98 16.54 17.04 16.32 C17.09 16.09 17.17 16.22 16.80 15.84 C16.42 15.45 15.10 14.40 14.80 14.00 C14.49 13.60 14.48 13.17 14.96 13.44 C15.44 13.71 17.13 15.26 17.68 15.60 C18.22 15.93 18.04 15.61 18.24 15.44 C18.43 15.26 18.86 14.88 18.87 14.56 C18.89 14.24 18.77 14.13 18.31 13.52 C17.86 12.91 16.77 11.53 16.16 10.88 C15.54 10.23 15.02 9.82 14.64 9.60 C14.25 9.39 14.53 9.35 13.84 9.60 C13.15 9.86 11.23 10.91 10.48 11.12 C9.74 11.33 9.84 11.09 9.36 10.88 C8.88 10.67 7.95 10.11 7.60 9.84 C7.26 9.58 7.32 9.52 7.28 9.28 C7.24 9.04 6.80 8.90 7.36 8.40 C7.92 7.91 10.16 6.75 10.64 6.32 C11.12 5.90 10.51 5.88 10.24 5.84 C9.97 5.80 9.26 5.96 9.04 6.08 C8.83 6.20 9.03 6.46 8.96 6.56 C8.90 6.67 9.07 6.68 8.64 6.72 C8.22 6.76 6.96 6.84 6.40 6.80 C5.84 6.76 5.51 6.63 5.29 6.48 C5.06 6.34 5.15 5.96 5.05 5.92 C4.94 5.88 4.81 6.22 4.65 6.24 C4.49 6.27 4.23 6.23 4.09 6.08 C3.94 5.94 3.90 5.43 3.77 5.37 C3.63 5.30 3.51 5.70 3.29 5.69 C3.06 5.67 2.57 5.43 2.41 5.29 C2.25 5.14 2.39 4.86 2.33 4.81 C2.26 4.75 2.19 4.38 2.01 4.97 Z\" fill=\"#f2d0a8\"/><path d=\"M13.92 18.95 C13.87 18.78 13.32 18.29 13.12 18.31 C12.92 18.34 13.01 19.07 12.72 19.11 C12.43 19.15 11.35 18.50 11.36 18.55 C11.37 18.61 12.45 19.30 12.80 19.43 C13.15 19.57 13.25 19.43 13.44 19.35 C13.63 19.27 13.97 19.13 13.92 18.95 Z M16.00 17.84 C15.86 17.74 15.44 17.53 15.20 17.68 C14.96 17.82 14.58 18.51 14.56 18.71 C14.53 18.91 14.80 18.95 15.04 18.87 C15.28 18.79 15.84 18.41 16.00 18.24 C16.16 18.06 16.13 17.93 16.00 17.84 Z M10.64 17.44 C10.52 17.30 10.35 17.14 10.08 17.36 C9.82 17.57 9.19 18.42 9.04 18.71 C8.90 19.01 9.07 19.02 9.20 19.11 C9.34 19.21 9.66 19.30 9.84 19.27 C10.03 19.25 10.16 19.14 10.32 18.95 C10.48 18.77 10.75 18.41 10.80 18.16 C10.85 17.90 10.76 17.57 10.64 17.44 Z M17.84 16.48 C17.70 16.37 17.26 16.10 17.12 16.16 C16.97 16.21 17.12 16.61 16.96 16.80 C16.80 16.98 16.29 17.16 16.16 17.28 C16.02 17.40 16.01 17.45 16.16 17.52 C16.30 17.58 16.81 17.69 17.04 17.68 C17.26 17.66 17.37 17.58 17.52 17.44 C17.66 17.29 17.86 16.96 17.92 16.80 C17.97 16.64 17.97 16.58 17.84 16.48 Z M9.44 15.84 C9.27 15.66 9.00 15.42 8.64 15.60 C8.28 15.77 7.56 16.53 7.28 16.88 C7.00 17.22 6.94 17.40 6.96 17.68 C6.99 17.96 7.27 18.39 7.44 18.55 C7.62 18.71 7.78 18.71 8.00 18.63 C8.23 18.55 8.52 18.41 8.80 18.08 C9.08 17.74 9.58 17.01 9.68 16.64 C9.79 16.26 9.62 16.01 9.44 15.84 Z M7.84 14.16 C7.71 14.00 7.56 13.92 7.28 14.00 C7.00 14.08 6.51 14.26 6.16 14.64 C5.82 15.01 5.26 15.82 5.21 16.24 C5.15 16.65 5.65 16.97 5.84 17.12 C6.04 17.26 6.03 17.48 6.40 17.12 C6.78 16.76 7.84 15.45 8.08 14.96 C8.32 14.46 7.98 14.32 7.84 14.16 Z M5.76 13.52 C5.59 13.45 5.22 13.35 4.97 13.44 C4.71 13.53 4.39 13.84 4.25 14.08 C4.10 14.32 4.06 14.65 4.09 14.88 C4.11 15.10 4.27 15.36 4.41 15.44 C4.54 15.52 4.63 15.52 4.89 15.36 C5.14 15.20 5.74 14.73 5.92 14.48 C6.11 14.22 6.03 14.00 6.00 13.84 C5.98 13.68 5.94 13.59 5.76 13.52 Z M14.32 9.44 C14.88 9.14 14.05 9.23 13.84 9.20 C13.63 9.18 13.83 9.04 13.04 9.28 C12.25 9.52 9.55 10.35 9.12 10.64 C8.70 10.93 9.62 11.24 10.48 11.04 C11.35 10.84 13.76 9.75 14.32 9.44 Z M2.25 4.89 C2.14 4.91 1.99 4.95 2.25 5.13 C2.50 5.30 3.07 5.66 3.77 5.92 C4.46 6.19 5.65 6.59 6.40 6.72 C7.16 6.86 7.79 6.79 8.32 6.72 C8.86 6.66 9.28 6.34 9.60 6.32 C9.92 6.31 9.93 6.71 10.24 6.64 C10.55 6.58 11.41 6.06 11.44 5.92 C11.47 5.79 10.96 5.76 10.40 5.84 C9.84 5.92 8.74 6.31 8.08 6.40 C7.43 6.50 6.99 6.46 6.48 6.40 C5.98 6.35 5.65 6.32 5.05 6.08 C4.45 5.84 3.35 5.17 2.89 4.97 C2.42 4.77 2.35 4.86 2.25 4.89 Z M22.79 11.04 C23.39 9.90 22.72 7.99 22.63 7.04 C22.54 6.10 22.38 5.78 22.23 5.37 C22.09 4.95 22.33 4.51 21.75 4.57 C21.18 4.62 20.31 5.43 18.79 5.69 C17.28 5.94 14.42 5.62 12.64 6.08 C10.85 6.55 8.88 8.02 8.08 8.48 C7.28 8.95 7.82 8.70 7.84 8.88 C7.87 9.07 7.98 9.44 8.24 9.60 C8.51 9.76 8.71 10.01 9.44 9.84 C10.17 9.67 11.88 8.79 12.64 8.56 C13.40 8.34 13.61 8.44 14.00 8.48 C14.38 8.52 14.50 8.55 14.96 8.80 C15.41 9.06 16.06 9.74 16.72 10.00 C17.37 10.27 18.51 10.25 18.87 10.40 C19.23 10.55 19.07 10.75 18.87 10.88 C18.67 11.01 17.65 10.76 17.68 11.20 C17.70 11.64 18.87 13.07 19.03 13.52 C19.19 13.97 18.67 13.69 18.63 13.92 C18.59 14.14 18.93 14.60 18.79 14.88 C18.66 15.16 17.86 15.37 17.84 15.60 C17.81 15.82 18.42 16.14 18.63 16.24 C18.85 16.33 18.95 16.28 19.11 16.16 C19.27 16.04 19.51 15.72 19.59 15.52 C19.67 15.32 19.69 15.22 19.59 14.96 C19.50 14.69 18.50 14.57 19.03 13.92 C19.57 13.27 22.19 12.19 22.79 11.04 Z\" fill=\"#e8b98a\"/><path d=\"M11.92 17.12 C11.92 17.22 11.89 17.30 12.24 17.60 C12.59 17.89 13.57 18.65 14.00 18.87 C14.42 19.10 14.81 19.03 14.80 18.95 C14.78 18.87 14.34 18.73 13.92 18.39 C13.49 18.06 12.57 17.17 12.24 16.96 C11.91 16.74 11.92 17.01 11.92 17.12 Z M13.20 15.44 C13.20 15.53 13.00 15.48 13.36 15.84 C13.72 16.20 14.93 17.26 15.36 17.60 C15.78 17.93 15.72 17.81 15.92 17.84 C16.12 17.86 16.66 17.92 16.56 17.76 C16.45 17.60 15.76 17.28 15.28 16.88 C14.80 16.48 14.00 15.62 13.68 15.36 C13.36 15.09 13.44 15.26 13.36 15.28 C13.28 15.29 13.20 15.34 13.20 15.44 Z M14.72 13.76 C14.86 14.03 15.54 14.70 16.00 15.12 C16.45 15.53 17.12 16.01 17.44 16.24 C17.76 16.46 17.68 16.45 17.92 16.48 C18.16 16.50 18.97 16.56 18.87 16.40 C18.78 16.24 17.98 16.00 17.36 15.52 C16.73 15.04 15.56 13.81 15.12 13.52 C14.68 13.23 14.57 13.49 14.72 13.76 Z M2.17 12.40 C2.27 12.57 3.73 13.83 4.17 14.00 C4.61 14.17 4.63 13.56 4.81 13.44 C4.98 13.32 5.05 13.28 5.21 13.28 C5.37 13.28 5.62 13.36 5.76 13.44 C5.91 13.52 6.04 13.61 6.08 13.76 C6.12 13.91 6.22 14.03 6.00 14.32 C5.79 14.61 5.06 15.30 4.81 15.52 C4.55 15.73 4.49 15.54 4.49 15.60 C4.49 15.65 4.69 15.78 4.81 15.84 C4.93 15.89 5.01 16.08 5.21 15.92 C5.41 15.76 5.70 15.20 6.00 14.88 C6.31 14.56 6.75 14.14 7.04 14.00 C7.34 13.85 7.59 13.95 7.76 14.00 C7.94 14.05 8.02 14.14 8.08 14.32 C8.15 14.49 8.32 14.68 8.16 15.04 C8.00 15.40 7.42 16.12 7.12 16.48 C6.83 16.84 6.59 17.06 6.40 17.20 C6.22 17.33 5.92 17.24 6.00 17.28 C6.08 17.32 6.55 17.65 6.88 17.44 C7.22 17.22 7.71 16.32 8.00 16.00 C8.30 15.68 8.42 15.57 8.64 15.52 C8.87 15.46 9.19 15.60 9.36 15.68 C9.54 15.76 9.62 15.84 9.68 16.00 C9.75 16.16 9.78 16.46 9.76 16.64 C9.75 16.81 9.75 16.80 9.60 17.04 C9.46 17.28 9.08 17.82 8.88 18.08 C8.68 18.33 8.59 18.45 8.40 18.55 C8.22 18.66 7.87 18.66 7.76 18.71 C7.66 18.77 7.58 18.86 7.76 18.87 C7.95 18.89 8.55 19.02 8.88 18.79 C9.22 18.57 9.56 17.77 9.76 17.52 C9.96 17.26 9.93 17.30 10.08 17.28 C10.23 17.25 10.49 17.25 10.64 17.36 C10.79 17.46 11.00 17.65 10.96 17.92 C10.92 18.18 10.60 18.71 10.40 18.95 C10.20 19.19 9.78 19.27 9.76 19.35 C9.75 19.43 10.04 19.53 10.32 19.43 C10.60 19.34 11.29 18.94 11.44 18.79 C11.59 18.65 11.21 18.70 11.20 18.55 C11.19 18.41 11.36 18.13 11.36 17.92 C11.36 17.70 11.29 17.45 11.20 17.28 C11.11 17.10 10.93 16.94 10.80 16.88 C10.67 16.81 10.49 16.90 10.40 16.88 C10.31 16.85 10.27 16.86 10.24 16.72 C10.21 16.57 10.33 16.24 10.24 16.00 C10.15 15.76 9.95 15.46 9.68 15.28 C9.42 15.09 8.82 15.04 8.64 14.88 C8.47 14.72 8.71 14.50 8.64 14.32 C8.58 14.13 8.38 13.89 8.24 13.76 C8.11 13.63 8.06 13.56 7.84 13.52 C7.63 13.48 7.18 13.49 6.96 13.52 C6.75 13.55 6.70 13.75 6.56 13.68 C6.43 13.61 6.32 13.25 6.16 13.12 C6.00 12.99 5.84 12.91 5.61 12.88 C5.37 12.85 4.98 12.88 4.73 12.96 C4.47 13.04 4.29 13.36 4.09 13.36 C3.89 13.36 3.85 13.12 3.53 12.96 C3.21 12.80 2.06 12.23 2.17 12.40 Z M7.36 8.48 C7.30 8.70 7.30 9.12 7.36 9.36 C7.43 9.60 7.62 9.78 7.76 9.92 C7.91 10.07 8.06 10.16 8.24 10.24 C8.43 10.32 8.54 10.40 8.88 10.40 C9.23 10.40 9.74 10.41 10.32 10.24 C10.91 10.07 11.81 9.55 12.40 9.36 C12.99 9.18 13.44 9.10 13.84 9.12 C14.24 9.15 14.38 9.22 14.80 9.52 C15.21 9.83 15.89 10.49 16.32 10.96 C16.74 11.43 16.84 11.72 17.36 12.32 C17.88 12.92 18.63 14.64 19.43 14.56 C20.23 14.48 21.74 12.29 22.15 11.84 C22.56 11.39 22.11 11.75 21.91 11.84 C21.71 11.93 21.39 12.07 20.95 12.40 C20.51 12.73 19.65 13.71 19.27 13.84 C18.90 13.97 18.99 13.61 18.71 13.20 C18.43 12.79 17.76 11.73 17.60 11.36 C17.44 10.99 17.50 11.07 17.76 10.96 C18.01 10.85 18.89 10.80 19.11 10.72 C19.34 10.64 19.42 10.55 19.11 10.48 C18.81 10.41 17.78 10.44 17.28 10.32 C16.77 10.20 16.46 10.00 16.08 9.76 C15.69 9.52 15.30 9.08 14.96 8.88 C14.61 8.68 14.38 8.60 14.00 8.56 C13.61 8.52 13.05 8.54 12.64 8.64 C12.23 8.75 12.05 8.99 11.52 9.20 C10.99 9.42 9.97 9.83 9.44 9.92 C8.91 10.01 8.59 9.87 8.32 9.76 C8.06 9.66 7.94 9.43 7.84 9.28 C7.75 9.14 7.72 9.03 7.76 8.88 C7.80 8.74 7.64 8.67 8.08 8.40 C8.52 8.14 9.86 7.59 10.40 7.28 C10.95 6.98 11.03 6.75 11.36 6.56 C11.69 6.38 12.16 6.28 12.40 6.16 C12.64 6.04 12.96 5.87 12.80 5.84 C12.64 5.82 12.00 5.76 11.44 6.00 C10.88 6.24 10.05 6.94 9.44 7.28 C8.83 7.63 8.11 7.88 7.76 8.08 C7.42 8.28 7.43 8.27 7.36 8.48 Z\" fill=\"#8a5a3a\"/><path d=\"M22.79 6.32 C22.59 5.21 22.44 4.43 21.91 4.25 C21.38 4.06 20.27 4.99 19.59 5.21 C18.91 5.42 18.69 5.43 17.84 5.53 C16.98 5.62 15.69 5.76 14.48 5.76 C13.27 5.76 11.57 5.47 10.56 5.53 C9.55 5.58 9.14 5.99 8.40 6.08 C7.67 6.18 7.19 6.34 6.16 6.08 C5.14 5.83 2.97 4.77 2.25 4.57 C1.53 4.37 2.01 4.58 1.85 4.89 C1.69 5.19 1.45 5.38 1.29 6.40 C1.13 7.43 0.90 10.11 0.89 11.04 C0.88 11.97 0.70 11.49 1.21 12.00 C1.71 12.51 3.50 13.63 3.93 14.08 C4.35 14.53 3.75 14.49 3.77 14.72 C3.78 14.94 3.82 15.22 4.01 15.44 C4.19 15.65 4.67 15.74 4.89 16.00 C5.10 16.25 5.01 16.68 5.29 16.96 C5.57 17.24 6.20 17.36 6.56 17.68 C6.92 18.00 7.07 18.63 7.44 18.87 C7.82 19.11 8.50 19.01 8.80 19.11 C9.11 19.22 8.98 19.45 9.28 19.51 C9.59 19.58 10.25 19.57 10.64 19.51 C11.03 19.46 11.19 19.15 11.60 19.19 C12.01 19.23 12.67 19.77 13.12 19.75 C13.57 19.74 13.89 19.25 14.32 19.11 C14.74 18.98 15.32 19.14 15.68 18.95 C16.04 18.77 16.17 18.20 16.48 18.00 C16.78 17.80 17.22 17.97 17.52 17.76 C17.81 17.54 18.05 16.89 18.24 16.72 C18.42 16.54 18.39 16.84 18.63 16.72 C18.87 16.60 19.45 16.41 19.67 16.00 C19.90 15.58 19.46 14.98 19.99 14.24 C20.53 13.49 22.35 12.07 22.87 11.52 C23.39 10.97 23.12 11.83 23.11 10.96 C23.10 10.09 22.99 7.44 22.79 6.32 Z\" fill=\"none\" stroke=\"#3d3a36\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>"; },
@@ -4368,7 +4505,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
   // darts to a new spot much more often and covers the distance faster.
   var TROUBLE_WANDER_MIN_MS2 = 240, TROUBLE_WANDER_MAX_MS2 = 480;
   var TROUBLE_MOVE_MIN_S2 = 0.16, TROUBLE_MOVE_MAX_S2 = 0.38;
-  var ICEBERG_TARGET = 3, ICEBERG_DURATION = 10000, ICEBERG_PENALTY = 50;
+  var ICEBERG_TARGET = 3, ICEBERG_DURATION = 6000, ICEBERG_PENALTY = 50;
   // Rock wall (advanced ship only, last checkpoint only): one giant, guaranteed-
   // sink-on-failure wheel-turn action. The rotation count is flat -- no L/R
   // cargo weighting like the iceberg's 3/7 split -- since the "面舵いっぱい"
@@ -6097,7 +6234,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     document.getElementById('stage').innerHTML =
       '<div class="dk-top">'+(tut ? '' : '<button type="button" class="btn-secondary dock-home" data-action="go-home">← ホーム</button>')+
         '<h2>接岸中 — 積み込み</h2>'+
-        (otherShip && !tut ? '<button type="button" class="btn-primary dock-switch" data-action="switch-ship" data-id="'+otherShip.id+'">「'+otherShip.name+'」に変更</button>' : '')+'</div>'+
+        '</div>'+
       hint+
       '<div class="dk-scene">'+
         '<div class="dk-sea"><div class="dock-boat-wrap">'+portSceneHtml('<div class="boat-topdown static'+bigCls()+'">'+ferryTopdownSvg()+'<div class="boat-deck-icons">'+loadedIconsHtml()+'</div></div>', false)+'</div>'+
@@ -8074,29 +8211,30 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
 
   function renderBreakerScene(){
     var ev = state.currentEvent;
+    // ver.192 ブレーカーも、海の上にポップアップする小窓で。大嵐の配電盤と同じタッチ（青灰の盤・ベタ塗り・光のにじみなし）
     var unitsHtml = BREAKER_LABELS.map(function(label, idx){
       var b = ev.breakers[idx];
       var isOff = !!(b && !b.restored);
-      var leftPct = 12 + idx*19;
-      return '<div class="breaker-unit '+(isOff?'off':'on')+'" style="left:'+leftPct+'%">'+
-        '<div class="breaker-lamp'+(isOff?'':' on')+'"></div>'+
-        '<button type="button" class="breaker-slot" data-idx="'+idx+'"'+(isOff?'':' disabled')+'>'+
-          '<div class="breaker-rail left"></div><div class="breaker-rail right"></div>'+
-          '<div class="breaker-handle"></div>'+
-        '</button>'+
-        '<div class="breaker-label">'+label+'</div>'+
+      return '<div class="bk2 '+(isOff?'off':'on')+'">'+
+        '<i class="bk2-lamp"></i>'+
+        '<button type="button" class="breaker-slot bk2-sw" data-idx="'+idx+'"'+(isOff?'':' disabled')+' aria-label="'+label+'のブレーカー"><b></b></button>'+
+        '<span class="bk2-lb">'+label+'</span>'+
       '</div>';
     }).join('');
-
+    var popIn = !ev.popShown; ev.popShown = true;
     document.getElementById('stage').innerHTML =
-      '<div class="phase-heading"><h2>分電盤 — 停電復旧</h2></div>'+
-      '<div class="deck-scene breaker-scene">'+
-        unitsHtml+
-        '<div class="hud-timer"><div class="hud-timer-fill" id="eventTimerFill"></div></div>'+
-      '</div>'+
-      '<div class="voyage-instruction">ブレーカーを上げて復旧せよ！</div>'+
-      '<div class="progress-caption">はな島まで残り '+fmt(100-state.progress)+'%</div>';
-
+      '<div class="voyage-instruction">ブレーカーを上へスワイプして復旧せよ！</div>'+
+      '<div class="lk-wrap">'+
+        '<div class="lk-sea"><div class="ds-waves"></div></div>'+
+        '<div class="lk-pop'+(popIn?' pop-in':'')+'">'+
+          '<div class="lk-pop-head"><span>'+ico('warn')+' 停電した！</span></div>'+
+          '<div class="deck-scene bk2-scene">'+
+            '<div class="bk2-row">'+unitsHtml+'</div>'+
+            '<div class="hud-timer"><div class="hud-timer-fill" id="eventTimerFill"></div></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="progress-caption lk-cap">はな島まで残り '+fmt(100-state.progress)+'%</div>'+
+      '</div>';
     syncEventTimerBar();
   }
 
@@ -8432,7 +8570,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
   // The player dodges the berg first; some of the time it then breaks in two
   // and the pieces take up the other lanes (leaving exactly one lane open, never
   // the one the ship is in), so the ship has to dodge again. 3 rounds.
-  var ICE_TURNS = 2, ICE_ROUND_MS = 6500, ICE_COLS = [24, 50, 76];
+  var ICE_TURNS = 2, ICE_ROUND_MS = 4800, ICE_COLS = [24, 50, 76];
   var ICE_PIECE_W = 66, ICE_SPLIT_CHANCE = 0.5, ICE_PIECE_AT_SHIP = 0.8;
   function iceNewRound(ev){
     ev.bigSide = Math.random()<0.5 ? 0 : 1; // 0: blocks left+centre, 1: blocks centre+right
@@ -8468,9 +8606,9 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     // perspective: the berg starts tiny at the vanishing point (top centre) and
     // grows / slides outwards toward its lane faster and faster as it nears
     // ver.151 真上から見た画面なので、岩礁は大きさを変えずに上から下へまっすぐ流れる
-    var fr = p;
-    var yStart = -g.H*0.12, yEnd = g.bt + g.bh*0.1;
-    var y = yStart + (yEnd-yStart)*fr, scl = 1;
+    var fr = ev.rt/ICE_ROUND_MS; // 判定のあとも、そのまま船の横を流れていく
+    var yStart = 4, yEnd = g.bt + g.bh*0.1;
+    var y = ev.passStart ? yEnd + Math.min(1.2, (Date.now()-ev.passStart)/1100)*(g.bh + 90) : yStart + (yEnd-yStart)*Math.min(1, fr), scl = 1;
     var tf = 'translate(-50%,-50%) scale('+scl.toFixed(3)+')';
     var split = ev.willSplit && p >= ev.splitP;
     // lane lines converge on a vanishing point far above the scene, so they make a
@@ -8524,6 +8662,12 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     if(state.currentEvent!==ev || ev.resolving) return;
     ev.rt = Date.now() - ev.roundStartMs; // real time: setInterval can run slower than 30ms on phones
     icePlace(ev);
+    if(ev.passUntil){ // ver.192 岩礁が船の横を通りすぎてから、次へ・成功へ
+      if(Date.now() < ev.passUntil) return;
+      ev.passUntil = 0; ev.passStart = 0; ev.count++;
+      if(ev.count >= ev.target){ ev.resolving = true; clearInterval(ev.tickTimer); clearTimeout(eventTimeoutId); eventTimeoutId=null; resolveEvent(true); return; }
+      iceNewRound(ev); renderSea(); syncEventTimerBar(); icePlace(ev); return;
+    }
     if(ev.rt < ICE_ROUND_MS) return;
     var g = iceGeom(), shipX = ICE_COLS[ev.col]/100*g.W, hit = false;
     var finals = ev.pieceX ? ev.pieceX.map(function(x,i){ return {x:x, w:ICE_PIECE_W, id:'iceP'+i}; }) : [{x:iceBigL(ev), w:iceBigW(g), id:'iceBig'}];
@@ -8531,12 +8675,8 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
       if(Math.abs(f.x/100*g.W - shipX) < (f.w + g.bw)/2*0.8){ hit = true; var he = document.getElementById(f.id); if(he) he.classList.add('ice-hit'); }
     });
     if(hit){ ev.resolving = true; clearInterval(ev.tickTimer); clearTimeout(eventTimeoutId); eventTimeoutId=null; setTimeout(function(){ resolveEvent(false); }, 900); return; }
-    ev.count++;
-    if(ev.count >= ev.target){ ev.resolving = true; clearInterval(ev.tickTimer); clearTimeout(eventTimeoutId); eventTimeoutId=null; resolveEvent(true); return; }
-    iceNewRound(ev);
-    renderSea();
-    syncEventTimerBar();
-    icePlace(ev);
+    ev.passStart = Date.now(); ev.passUntil = ev.passStart + 1150;
+    clearTimeout(eventTimeoutId); eventTimeoutId = setTimeout(function(){ if(state.currentEvent===ev && !ev.resolving){ ev.resolving = true; clearInterval(ev.tickTimer); resolveEvent(true); } }, 4000);
   }
   function startIceAdv(){
     var ev = state.currentEvent;
@@ -8851,7 +8991,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     var instruction, objectHtml, controlsHtml='';
     // iceberg
     instruction = '岩礁を避けろ！';
-    var i = 'left:'+ev.lane+'%;--a-start:-14%;--a-end:'+Math.max(20,bTop-16)+'%;--rdur:'+((state.practice?4500:(ev.duration||ICEBERG_DURATION))/1000)+'s';
+    var i = 'left:'+ev.lane+'%;--a-start:2%;--a-end:'+Math.max(24,bTop-6)+'%;--rdur:'+((state.practice?4500:(ev.duration||ICEBERG_DURATION))/1000)+'s';
     if(ev.adv){
       instruction = '岩礁を避けろ！';
       objectHtml = '<div id="iceLayer">'+iceBergsHtml(ev)+'</div>';
@@ -9024,9 +9164,9 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
       var isCurrent = wallet.currentShip===ship.id;
       var actionHtml;
       if(isCurrent){
-        actionHtml = '<button type="button" class="btn-secondary" disabled>選択中</button>';
+        actionHtml = '<button type="button" class="btn-secondary" disabled>購入済み</button>';
       } else if(owned){
-        actionHtml = '<button type="button" class="btn-primary" data-action="select-ship" data-id="'+ship.id+'">この船に乗り換える</button>';
+        actionHtml = '<button type="button" class="btn-secondary" disabled>購入済み</button>';
       } else {
         var affordable = wallet.ferripo>=ship.cost;
         actionHtml = '<button type="button" class="btn-primary" data-action="buy-ship" data-id="'+ship.id+'"'+(affordable?'':' disabled')+'>'+ship.cost+'フェリポで購入</button>';
@@ -9105,14 +9245,12 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
           '</div>'+
           goalCardHtml()+
         '</div>'+
-        '<div class="home-ov bot">'+
-          '<div class="home-bar'+(isl?' has-isl':'')+'">'+
-            '<button type="button" class="home-side" data-action="home-shop"><span class="hs-ic">'+ico('ship')+'</span><span>購入</span></button>'+
-            (isl ? '<button type="button" class="home-side" data-action="home-island"><span class="hs-ic">'+ico('island')+'</span><span>島</span></button>' : '')+
-            '<button type="button" class="btn-primary home-load" data-action="home-load">荷物を積む</button>'+
-            '<button type="button" class="home-side" data-action="home-titles"><span class="hs-ic">'+ico('medal')+'</span><span>称号</span></button>'+
+        '<div class="home-ov bot hb2">'+
+          '<div class="home-act">'+
+            '<button type="button" class="hb-ill map" data-action="home-map" aria-label="地図">'+homeArt().map+'<span class="lb">地図</span></button>'+
+            '<button type="button" class="hb-load" data-action="home-load">'+homeArt().load+'<span class="t">荷物を積む</span></button>'+
+            '<button type="button" class="hb-ill shp" data-action="home-fleet" aria-label="船">'+homeArt().ship+'<span class="lb">船</span></button>'+
           '</div>'+
-          '<button type="button" class="btn-secondary home-drill" data-action="drill-list">'+ico('target')+' アクション練習</button>'+
         '</div>'+
       '</div>';
     placeHomeBoat();
@@ -9130,6 +9268,219 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     home.style.setProperty('--boatK', k.toFixed(3));
   }
   window.addEventListener('resize', function(){ setTimeout(placeHomeBoat, 50); });
+
+  function homeArt(){
+
+ var K = '#3d3a36', SW = 2.4;
+ // ボタン用にデフォルメ（ベタ塗り＋太いふちどり）。形と色はゲームの荷物のまま
+ function ctr(x, y, w, h, col, rib){ var r = ''; for(var k = 1; k < 4; k++) r += '<path d="M'+(x + w*k/4)+' '+(y+4)+' V'+(y+h-4)+'" stroke="'+rib+'" stroke-width="2.4" stroke-linecap="round"/>';
+   return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+col+'" stroke="'+K+'" stroke-width="'+SW+'"/>'+r; }
+ function bx(x, y, w, h){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2.5" fill="#d9a066" stroke="'+K+'" stroke-width="'+SW+'"/>'+
+   '<rect x="'+(x+w/2-3.5)+'" y="'+(y+1.2)+'" width="7" height="'+(h*0.36)+'" fill="#f1dfb6"/>'+
+   '<rect x="'+(x+w*0.16)+'" y="'+(y+h*0.55)+'" width="'+(w*0.2)+'" height="4" rx="2" fill="'+K+'"/><rect x="'+(x+w*0.64)+'" y="'+(y+h*0.55)+'" width="'+(w*0.2)+'" height="4" rx="2" fill="'+K+'"/>'; }
+ function ring(cx, cy, r, rot){ var o = '<g transform="rotate('+rot+' '+cx+' '+cy+')">'+
+   '<path fill-rule="evenodd" d="M'+(cx-r)+' '+cy+' a'+r+' '+r+' 0 1 0 '+(2*r)+' 0 a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0 Z M'+(cx-r*0.5)+' '+cy+' a'+(r*0.5)+' '+(r*0.5)+' 0 1 0 '+r+' 0 a'+(r*0.5)+' '+(r*0.5)+' 0 1 0 '+(-r)+' 0 Z" fill="#fffdf5" stroke="'+K+'" stroke-width="'+SW+'"/>';
+   [0,90,180,270].forEach(function(a){ o += '<path d="M'+cx+' '+cy+' m'+(Math.cos((a-22)*Math.PI/180)*r)+' '+(Math.sin((a-22)*Math.PI/180)*r)+' A'+r+' '+r+' 0 0 1 '+(cx+Math.cos((a+22)*Math.PI/180)*r)+' '+(cy+Math.sin((a+22)*Math.PI/180)*r)+' L'+(cx+Math.cos((a+22)*Math.PI/180)*r*0.5)+' '+(cy+Math.sin((a+22)*Math.PI/180)*r*0.5)+' A'+(r*0.5)+' '+(r*0.5)+' 0 0 0 '+(cx+Math.cos((a-22)*Math.PI/180)*r*0.5)+' '+(cy+Math.sin((a-22)*Math.PI/180)*r*0.5)+' Z" fill="#e0563f" stroke="'+K+'" stroke-width="1.6"/>'; });
+   return o + '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.5)+'" fill="none" stroke="'+K+'" stroke-width="'+SW+'"/></g>'; }
+ function anchor(x, y, s, rot){ return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')" stroke="'+K+'" stroke-linejoin="round" stroke-linecap="round">'+
+   '<circle cx="0" cy="-17" r="4.5" fill="none" stroke-width="'+(SW/s*1.1)+'"/>'+
+   '<path d="M0 -12 V16" stroke-width="'+(SW/s*2.6)+'"/><path d="M0 -12 V16" stroke="#9aa6b0" stroke-width="'+(SW/s*1.2)+'"/>'+
+   '<path d="M-9 -6 H9" stroke-width="'+(SW/s*2.6)+'"/><path d="M-9 -6 H9" stroke="#9aa6b0" stroke-width="'+(SW/s*1.2)+'"/>'+
+   '<path d="M-16 4 Q-14 18 0 19 Q14 18 16 4" fill="none" stroke-width="'+(SW/s*2.6)+'"/><path d="M-16 4 Q-14 18 0 19 Q14 18 16 4" fill="none" stroke="#9aa6b0" stroke-width="'+(SW/s*1.2)+'"/>'+
+   '<path d="M-19 7 L-16 1 L-12 7 Z M19 7 L16 1 L12 7 Z" fill="#9aa6b0" stroke-width="'+(SW/s*0.9)+'"/></g>'; }
+ function rope(cx, cy){ var o = '<ellipse cx="'+cx+'" cy="'+(cy+3)+'" rx="18" ry="8" fill="#c9a067" stroke="'+K+'" stroke-width="'+SW+'"/>'+
+   '<ellipse cx="'+cx+'" cy="'+cy+'" rx="18" ry="8" fill="#e2bf86" stroke="'+K+'" stroke-width="'+SW+'"/>';
+   [12,7].forEach(function(r){ o += '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r+'" ry="'+(r*0.44)+'" fill="none" stroke="#a87a3f" stroke-width="2"/>'; });
+   return o + '<path d="M'+(cx+16)+' '+(cy+3)+' q8 4 14 1" fill="none" stroke="'+K+'" stroke-width="5" stroke-linecap="round"/><path d="M'+(cx+16)+' '+(cy+3)+' q8 4 14 1" fill="none" stroke="#e2bf86" stroke-width="2.6" stroke-linecap="round"/>'; }
+ var base = 104, CW = 40, CH = 33, C = [['#d4513f','#a33a2c'],['#3a86c8','#2a64a0'],['#e0a33a','#b37d22'],['#4f9a5a','#3a7543']];
+ var pile = '<ellipse cx="118" cy="'+(base+4)+'" rx="110" ry="5" fill="rgba(0,0,0,.22)"/>';
+ [[14,0,0],[14+CW,0,1],[14+CW*2,0,2],[14+CW*0.5,1,3],[14+CW*1.5,1,0],[14+CW,2,1]].forEach(function(c){ pile += ctr(c[0], base - CH*(c[1]+1), CW-1, CH-1, C[c[2]][0], C[c[2]][1]); });
+ var BW = 34, BH = 28, bx0 = 14 + CW*1.6;
+ [[0,0],[1,0],[2,0],[0.5,1],[1.5,1]].forEach(function(p){ pile += bx(bx0 + p[0]*BW, base + 4 - BH*(p[1]+1), BW-1, BH-1); });
+ pile += rope(bx0 + BW*1.25, base + 4 - BH*2 - 8);
+ var rx = bx0 - 4;
+ pile += '<ellipse cx="'+(rx+2)+'" cy="'+(base+4)+'" rx="20" ry="4" fill="rgba(0,0,0,.28)"/>' + ring(rx, base - 20, 22, 14);
+ pile += '<ellipse cx="'+(bx0+BW*3+2)+'" cy="'+(base+5)+'" rx="20" ry="4" fill="rgba(0,0,0,.28)"/>' + anchor(bx0 + BW*3 + 2, base - 20, 1.15, -22);
+ var LOAD = '<svg viewBox="0 0 240 112" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+pile+'</svg>';
+ // 航海中の左上の地図と同じタッチの紙の海図
+ var grid = ''; for(var gx=17; gx<100; gx+=17) grid += '<line x1="'+gx+'" y1="5" x2="'+gx+'" y2="95"/>'; for(var gy=17; gy<100; gy+=17) grid += '<line x1="5" y1="'+gy+'" x2="95" y2="'+gy+'"/>';
+ var MAP = '<svg viewBox="0 0 100 100" aria-hidden="true" style="transform:rotate(-4deg)">'+
+   '<path d="M3 4 L25 2.5 L50 4 L75 2 L97 3.5 L96 35 L97.5 66 L96.5 97 L70 96 L45 97.5 L20 96 L2.5 97.5 L4 66 L2 34 Z" fill="#efe2bf" stroke="#3d3a36" stroke-width="3.2" stroke-linejoin="round"/>'+
+   '<g stroke="#d6c39a" stroke-width="1.2">'+grid+'</g>'+
+   '<path d="M3 80 Q14 75 24 80 Q34 86 40 90 Q52 87 64 91 Q78 86 97 79 L96.5 97 L2.5 97.5 Z" fill="#b9cf8e" stroke="#3d3a36" stroke-width="2"/>'+
+   '<path d="M27 19 Q28 9 39 7.5 Q50 7 53 15 Q55 22 47 25.5 Q36 28 27 19 Z" fill="#b9cf8e" stroke="#3d3a36" stroke-width="2"/>'+
+   '<g transform="translate(60 30) scale(.62) translate(-63 -35)"><path d="M53 37 Q54 28 62 26.5 Q71 26 73 33 Q74 40 66 42 Q56 44 53 37 Z" fill="#b9cf8e" stroke="#3d3a36" stroke-width="3"/></g>'+
+   '<path fill="none" stroke="#b8452f" stroke-width="2.6" stroke-dasharray="4 3.5" stroke-linecap="round" d="M44 84 C 40 74, 50 66, 46 56 S 40 40, 45 32 S 44 27, 42 24"/>'+
+   '<g transform="translate(78 54)" stroke="#3d3a36" stroke-width="1.6" stroke-linejoin="round"><circle r="9" fill="#fffdf5"/><path d="M0 -8 L2.6 0 L0 8 L-2.6 0 Z" fill="#9aa6b0"/><path d="M0 -8 L2.6 0 L-2.6 0 Z" fill="#e0563f"/></g>'+
+   '<g transform="translate(45 50)"><path d="M0 -6 L3.6 -1.4 L3.6 4.6 L-3.6 4.6 L-3.6 -1.4 Z" fill="#fffdf5" stroke="#3d3a36" stroke-width="1.8" stroke-linejoin="round"/></g>'+
+   '</svg>';
+ // わかばをデフォルメ（ずんぐり・大きな窓）
+ var K = '#3d3a36';
+ var SHIP = '<svg viewBox="0 0 100 76" aria-hidden="true"><g stroke="'+K+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+
+   '<path d="M55 16 L55 4 L68 8 L55 11" fill="#e0563f"/>'+
+   '<rect x="30" y="18" width="40" height="17" rx="7" fill="#fffdf5"/>'+
+   '<rect x="20" y="33" width="58" height="18" rx="7" fill="#fffdf5"/>'+
+   '<path d="M6 49 H94 Q92 64 80 68 H20 Q9 66 6 49 Z" fill="#fffdf5"/>'+
+   '<path d="M8 57 H92" stroke="#2f6fb0" stroke-width="5"/>'+
+   '<path d="M13 64 Q20 68 26 68 H76 Q84 68 88 64" fill="none" stroke="#e0563f" stroke-width="3.5"/>'+
+   '</g><g stroke="'+K+'" stroke-width="2">'+
+   '<circle cx="50" cy="26" r="3.6" fill="#7fc4e6"/>'+
+   '<circle cx="35" cy="42" r="3.6" fill="#7fc4e6"/><circle cx="49" cy="42" r="3.6" fill="#7fc4e6"/><circle cx="63" cy="42" r="3.6" fill="#7fc4e6"/>'+
+   '</g><path d="M4 71 Q14 66 24 71 T44 71 T64 71 T84 71 T98 71" fill="none" stroke="#fffdf5" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg>';
+
+    return {map:MAP, load:LOAD, ship:SHIP};
+  }
+
+  // ---------- ver.189 下のタブ（どの画面でも） ----------
+  var TAB_PHASES = { home:'home', shipyard:'shop', island:'island', titles:'titles', drills:'drills', map:'' };
+  var _art = null; var _homeArt = homeArt; homeArt = function(){ return _art || (_art = _homeArt()); };
+  function renderTabs(){
+    var nav = document.getElementById('tabNav');
+    if(!nav){ nav = document.createElement('nav'); nav.id = 'tabNav'; (document.getElementById('app') || document.body).appendChild(nav); }
+    var on = Object.prototype.hasOwnProperty.call(TAB_PHASES, state.phase) && !state.drill;
+    var appEl = document.getElementById('app'); if(appEl) appEl.classList.toggle('with-tabs', on);
+    var bb = document.getElementById('backBar');
+    if(!bb){ bb = document.createElement('div'); bb.id = 'backBar'; bb.innerHTML = '<button type="button" class="btn-secondary" data-action="tab-home">港に戻る</button>'; (document.getElementById('app') || document.body).appendChild(bb); }
+    var showBack = on && state.phase !== 'home';
+    bb.hidden = !showBack; if(appEl) appEl.classList.toggle('with-back', showBack);
+    nav.hidden = !on; if(!on) return;
+    var cur = TAB_PHASES[state.phase], isl = islOpen();
+    function t(k, icon, label, off){ return '<button type="button" class="'+(cur===k?'on':'')+(off?' off':'')+'" data-action="'+(off?'noop':'tab-'+k)+'">'+ico(icon)+'<span>'+label+'</span></button>'; }
+    nav.innerHTML = t('home','anchor','港') + t('shop','pouch','購入') + (isl ? t('island','island','島') : t('island','lock','島',true)) + t('titles','cap','称号') + t('drills','helm','練習');
+  }
+  function tabGo(k){
+    if(!Object.prototype.hasOwnProperty.call(TAB_PHASES, state.phase) || state.drill) return;
+    if(TAB_PHASES[state.phase] === k && k !== 'home') return;
+    if(k === 'home'){ goHome(); return; }
+    if(k === 'shop'){ state = freshState(); state.shipFrom = 'home'; state.phase = 'shipyard'; render(); return; }
+    if(k === 'island'){ if(!islOpen()) return; state = freshState(); state.phase = 'island'; render(); return; }
+    if(k === 'titles'){ state = freshState(); state.phase = 'titles'; render(); return; }
+    if(k === 'drills'){ state = freshState(); state.phase = 'drills'; render(); stageTop(); return; }
+  }
+  // ---------- ver.188 持っている船（バインダー） ----------
+  var FLEET_STORY = {
+    wakaba: '父から譲り受けた大切な船。小回りがきいて操りやすい、頼れる相棒。',
+    oozora: '会社を大きくするため、思い切って手に入れた大型船。難しい操船は腕の見せどころ。'
+  };
+  function fleetHtml(){
+    var circ = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="bdRough" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g transform="rotate(-5 50 20)" filter="url(#bdRough)"><path d="M66 33 C48 38 14 40 5 31 C-2 23 10 10 32 5 C54 0 82 0 92 8 C99 14 90 25 78 33 C72 37 67 41 62 46" fill="none" stroke="#e3232f" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></svg>';
+    function pic(id){ var big = id === 'oozora';
+      return '<div class="pic'+(big ? '' : ' small')+'"><span class="tape"></span><div class="ph"><svg viewBox="'+(big ? '40 0 840 400' : '60 360 780 450')+'" aria-hidden="true">'+(big ? BIGSHIP_SIDE : TS_FERRY)+'</svg></div></div>'; }
+    var rows = SHIPS.filter(function(sh){ return wallet.ownedShips.indexOf(sh.id) !== -1; }).map(function(sh){
+      var cur = wallet.currentShip === sh.id;
+      return '<div class="bd-sh">'+pic(sh.id)+'<div class="tx"><b>'+sh.name+'</b><small>'+(sh.tier==='advanced'?'大型船':'フェリー')+'・積載量 '+sh.capacity+'t</small><p>'+(FLEET_STORY[sh.id]||sh.desc)+'</p>'+
+        (cur ? '<span class="bd-pick on">乗船中'+circ+'</span>' : '<button type="button" class="bd-pick" data-action="fleet-pick" data-id="'+sh.id+'">この船にする</button>')+'</div></div>';
+    }).join('');
+    rows += '<div class="bd-sh none"><div class="pic">？</div><div class="tx"><b>？？？</b><p>購入で新しい船が手に入る</p></div></div>';
+    return '<div class="bd-ov" id="fleetUI" data-action="fleet-close"><div class="binder" data-action="noop"><div class="bd-clip"></div><div class="bd-paper"><h2>船の記録</h2>'+rows+
+      '<button type="button" class="bd-end" data-action="fleet-close">閉じる</button></div></div></div>';
+  }
+  function openFleet(anim){
+    var home = document.querySelector('.home-full'); if(!home) return;
+    var old = document.getElementById('fleetUI'); if(old) old.parentNode.removeChild(old);
+    home.insertAdjacentHTML('beforeend', fleetHtml());
+    if(anim === false){ var o = document.getElementById('fleetUI'); o.style.animation = 'none'; o.querySelector('.binder').style.animation = 'none'; }
+  }
+  function closeFleet(){ var o = document.getElementById('fleetUI'); if(o && o.parentNode) o.parentNode.removeChild(o); }
+  function fleetPick(id){
+    if(state.phase !== 'home' || wallet.ownedShips.indexOf(id) === -1) return;
+    wallet.currentShip = id; refreshCapacity(); saveWallet();
+    render(); openFleet(false);
+  }
+
+  // ---------- ver.188 航路図（ホームの「地図」） ----------
+  function openMap(){ if(state.phase !== 'home') return; state.phase = 'map'; render(); }
+  function renderMap(){
+    document.getElementById('stage').innerHTML =
+      '<div class="mapv"><div class="mhead"><button type="button" class="mback" data-action="go-home">← ホーム</button><h2>航路図</h2></div>'+
+      '<div class="chart" id="mChart"><svg id="mSvg" viewBox="0 0 1800 952" aria-label="航路図"></svg><div class="mtip" id="mTip">ドラッグで地図を動かせます</div><div class="mhud"><button type="button" data-action="map-center">本土港へ</button></div></div>'+
+      '<div class="mcard" id="mCard"></div></div>';
+    mapBuild();
+  }
+  var MAPV = null;
+  function mapBuild(){
+    var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('mSvg'), chart = document.getElementById('mChart');
+    function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+    function W(p){ return [p[0]-150, (p[1]-30)*0.68]; }
+    function smooth(pts){ var q = pts.map(W), n = q.length, d = '';
+      for(var i=0;i<n;i++){ var a = q[i], b = q[(i+1)%n], m = [(a[0]+b[0])/2, (a[1]+b[1])/2];
+        d += (i===0 ? 'M'+((q[n-1][0]+a[0])/2).toFixed(1)+' '+((q[n-1][1]+a[1])/2).toFixed(1) : '') + ' Q'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1); }
+      return d+' Z'; }
+    function pt(p){ var w = W(p); return {x:w[0], y:w[1]}; }
+    var defs = el('defs', {}, svg);
+    defs.innerHTML = '<radialGradient id="mDeep" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#7fb7d6"/><stop offset=".6" stop-color="#a6d3e8"/><stop offset="1" stop-color="#c7e7f4"/></radialGradient><pattern id="mHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#cdb57a" stroke-width="1.2"/></pattern>';
+    el('rect', {width:1800, height:952, fill:'url(#mDeep)'}, svg);
+    var grid = el('g', {stroke:'#8fb9d1', 'stroke-width':.8, opacity:.8}, svg), gl = el('g', {class:'lbl sm', style:'stroke:none;fill:#5f8fac;font-size:9px'}, svg);
+    for(var y=100, lat=38; y<952; y+=200, lat-=2){ el('line',{x1:0,y1:y,x2:1800,y2:y},grid); el('text',{x:4,y:y-3},gl).textContent = lat+'°N'; }
+    for(var x=100, lon=124; x<1800; x+=200, lon+=4){ el('line',{x1:x,y1:0,x2:x,y2:952},grid); el('text',{x:x+3,y:946},gl).textContent = lon+'°E'; }
+    var LANDS = [
+      [[375,380],[430,355],[520,362],[585,420],[608,520],[598,620],[555,690],[515,740],[500,820],[478,890],[448,900],[425,820],[400,700],[380,580],[368,470]],
+      [[1000,330],[1030,262],[1080,222],[1110,212],[1200,206],[1320,204],[1440,210],[1560,222],[1660,240],[1722,282],[1742,380],[1746,500],[1732,620],[1702,686],[1640,694],[1580,692],[1546,698],[1522,712],[1504,742],[1492,778],[1484,810],[1478,834],[1472,812],[1465,772],[1456,726],[1442,684],[1418,646],[1380,618],[1340,590],[1305,552],[1240,520],[1150,470],[1070,420],[1020,380]],
+      [[835,705],[905,690],[950,735],[968,800],[978,852],[998,905],[990,960],[962,1012],[900,1040],[835,1022],[805,950],[800,860],[812,770]],
+      [[1030,762],[1058,748],[1088,760],[1092,790],[1066,808],[1036,802],[1026,782]],
+      [[1132,1260],[1170,1200],[1222,1155],[1262,1138],[1330,1140],[1420,1150],[1480,1195],[1500,1255],[1460,1295],[1360,1312],[1240,1310],[1160,1300]],
+      [[880,470],[910,455],[930,480],[912,505],[884,500]], [[935,490],[958,482],[968,505],[948,520]], [[860,520],[884,510],[900,532],[878,548]], [[905,540],[930,530],[945,552],[925,568],[900,562]], [[940,545],[962,540],[970,560],[950,572]] ];
+    var lands = el('g', {}, svg);
+    LANDS.forEach(function(sh){ el('path',{d:smooth(sh), fill:'#d3eef8', stroke:'#d3eef8', 'stroke-width':26, 'stroke-linejoin':'round'}, lands); });
+    LANDS.forEach(function(sh){ var d = smooth(sh); el('path',{d:d, fill:'#efe2bd', stroke:'#d9c58f', 'stroke-width':2}, lands); el('path',{d:d, fill:'url(#mHatch)', opacity:.35}, lands); });
+    [[[1300,330],26],[[1520,320],30],[[1660,420],26],[[1600,610],20],[[1180,300],20],[[460,500],18],[[540,600],14],[[880,880],14],[[920,960],12],[[1330,1230],18]].forEach(function(f){ var p = W(f[0]); el('circle',{cx:p[0], cy:p[1], r:f[1], fill:'#a9cf8c', opacity:.7}, lands); });
+    var labels = el('g', {}, svg);
+    function label(text, p, cls){ var w = W(p); el('text',{x:w[0], y:w[1], class:'lbl '+cls, 'text-anchor':'middle'}, labels).textContent = text; }
+    label('ア ル テ ア 大 陸', [1420,300], 'land'); label('外 洋', [1250,780], 'sea'); label('外 洋', [700,960], 'sea'); label('ひ が し 海 流 →', [1600,830], 'sea');
+    var HOME = pt([978,852]), HANA = pt([1058,778]), BLUE = pt([1196,496]);
+    var routes = el('g', {}, svg);
+    function routeG(cls, d, color){ var g = el('g',{class:'route '+cls}, routes); el('path',{class:'line', d:d, stroke:color}, g); return g; }
+    var c1 = pt([1040,700]), c2 = pt([1110,580]);
+    routeG('locked', 'M'+HOME.x+' '+HOME.y+' C'+c1.x+' '+c1.y+' '+c2.x+' '+c2.y+' '+BLUE.x+' '+BLUE.y, '#c4473a');
+    var rh = routeG('sel', 'M'+HOME.x+' '+HOME.y+' Q'+(HOME.x+40)+' '+(HOME.y-40)+' '+(HANA.x-14)+' '+(HANA.y+6), '#2f6fb0');
+    var ports = el('g', {}, svg);
+    function port(p, color, r, name, dx, dy, anchor, big){ el('circle',{class:'port-dot', cx:p.x, cy:p.y, r:r, fill:color}, ports); el('text',{x:p.x+dx, y:p.y+dy, class:'lbl'+(big?' big':''), 'text-anchor':anchor}, ports).textContent = name; }
+    port(HOME, '#e0563f', 7, '本土港', -10, 26, 'end', true);
+    port(HANA, '#2f8f5b', 6, 'はな島', 0, -18, 'middle');
+    port(BLUE, '#9aa5ae', 7, 'ブルーベイハーバー', 8, 28, 'middle', true);
+    el('rect',{x:BLUE.x - 48, y:BLUE.y + 36, width:112, height:22, rx:11, fill:'#5b6470'}, ports);
+    el('text',{x:BLUE.x + 8, y:BLUE.y + 51.5, 'text-anchor':'middle', style:'font:800 11px var(--font-body);fill:#fff;letter-spacing:.06em'}, ports).textContent = 'COMING SOON';
+    var pins = el('g', {}, svg);
+    [[1108,212],[1537,700],[898,530],[497,708],[1262,1138]].forEach(function(q){
+      var p = pt(q), g = el('g',{transform:'translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')'}, pins);
+      el('path',{d:'M0 0 C-10 -14 -15 -22 -15 -30 A15 15 0 1 1 15 -30 C15 -22 10 -14 0 0 Z', fill:'#c2ccd4', stroke:'#8a97a3', 'stroke-width':2}, g);
+      el('circle',{cx:0, cy:-30, r:9, fill:'#fbf7ec'}, g);
+      el('rect',{x:-4.5, y:-31, width:9, height:7, rx:1.5, fill:'#8a97a3'}, g);
+      el('path',{d:'M-3 -31 v-3 a3 3 0 0 1 6 0 v3', fill:'none', stroke:'#8a97a3', 'stroke-width':1.8}, g);
+      el('text',{x:0, y:16, 'text-anchor':'middle', class:'lbl', style:'fill:#6c7a86'}, g).textContent = '？？？';
+    });
+    var cp = el('g',{transform:'translate(70 880)'}, svg);
+    el('circle',{r:34, fill:'#f6f1e1', stroke:'#9a8550', 'stroke-width':1.2, opacity:.92}, cp);
+    el('path',{d:'M0 -31 L6 0 L0 31 L-6 0 Z', fill:'#14324a'}, cp); el('path',{d:'M-31 0 L0 -6 L31 0 L0 6 Z', fill:'#9a8550'}, cp);
+    // 航路を進むフェリー
+    var mover = el('g', {}, svg), mvRot = el('g', {}, mover);
+    mvRot.innerHTML = '<path d="M-11 -4.2 L6 -4.2 Q11 -4.2 13 0 Q11 4.2 6 4.2 L-11 4.2 Q-12.5 4.2 -12.5 2.6 L-12.5 -2.6 Q-12.5 -4.2 -11 -4.2 Z" fill="#fff" stroke="#14324a" stroke-width="1.1"/><rect x="-8" y="-2.4" width="10" height="4.8" rx="1.2" fill="#dfe8ef" stroke="#14324a" stroke-width=".7"/><rect x="-6.5" y="-1" width="7" height="2" fill="#e0563f"/>';
+    document.getElementById('mCard').innerHTML = '<div class="crow"><h3>はな島便</h3><span>約 40 海里</span></div><button type="button" class="mgo" data-action="map-load">荷物を積む</button>';
+    // 最初は少し寄って、本土港とはな島のまん中を画面の中央に
+    var SC = 1.15, MW = 1800*SC, MH = 952*SC, ox = 0, oy = 0, drag = null, moved = false;
+    svg.setAttribute('width', MW); svg.setAttribute('height', MH);
+    function clampV(){ var w = chart.clientWidth, h = chart.clientHeight; ox = Math.min(0, Math.max(w-MW, ox)); oy = Math.min(0, Math.max(h-MH, oy)); svg.style.transform = 'translate('+ox+'px,'+oy+'px)'; }
+    function centerOn(x, y){ ox = chart.clientWidth/2 - x*SC; oy = chart.clientHeight/2 - y*SC; clampV(); }
+    var CX = (HOME.x + HANA.x)/2, CY = (HOME.y + HANA.y)/2;
+    chart.addEventListener('pointerdown', function(e){ drag = {id:e.pointerId, x:e.clientX, y:e.clientY, ox:ox, oy:oy}; moved = false; });
+    chart.addEventListener('pointermove', function(e){ if(!drag || e.pointerId!==drag.id) return; var dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+      if(!moved && Math.hypot(dx,dy) > 6){ moved = true; try{ chart.setPointerCapture(e.pointerId); }catch(_){} var tp = document.getElementById('mTip'); if(tp) tp.style.opacity = 0; }
+      if(moved){ ox = drag.ox + dx; oy = drag.oy + dy; clampV(); } });
+    function end(e){ if(drag && e.pointerId===drag.id) drag = null; }
+    chart.addEventListener('pointerup', end); chart.addEventListener('pointercancel', end);
+    centerOn(CX, CY);
+    var path = rh.querySelector('.line'), t0 = performance.now();
+    MAPV = { center:function(){ centerOn(CX, CY); } };
+    (function anim(t){
+      if(state.phase !== 'map' || !document.body.contains(path)) return;
+      var dur = 6000, cyc = dur + 900, e = (t-t0)%cyc, p = Math.min(1, e/dur), L = path.getTotalLength();
+      var q = path.getPointAtLength(L*p), q2 = path.getPointAtLength(Math.min(L, L*p+2)), q1 = path.getPointAtLength(Math.max(0, L*p-2));
+      mover.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')');
+      mvRot.setAttribute('transform','rotate('+(Math.atan2(q2.y-q1.y, q2.x-q1.x)*180/Math.PI).toFixed(1)+')');
+      mover.style.opacity = e > dur ? 0 : Math.min(1, p/0.06, (1-p)/0.06);
+      requestAnimationFrame(anim);
+    })(t0);
+  }
 
   // ---------- ver.63 アクション練習：一度出会ったアクションを、いつでも練習できる ----------
   var DRILLS = [
@@ -9251,7 +9602,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
       (t>=1500 ? '<div class="shipyard-back"><button type="button" class="btn-primary" data-action="goal-open">日本一の画面を見る</button></div>'+
                  '<div class="shipyard-back"><button type="button" class="btn-secondary" data-action="sale-open">事業を売却する</button></div>' : '')+
       '<div class="shipyard-back"><button type="button" class="btn-secondary" data-action="go-home">戻る</button></div>'+
-      '<p class="credit">© 2026 Shimabin ・ ver.187</p>';
+      '<p class="credit">© 2026 Shimabin ・ ver.194</p>';
   }
   function goHome(){
     if(tickHandle){ clearInterval(tickHandle); tickHandle=null; }
@@ -9311,7 +9662,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
         '<div class="ts-bottom">'+
           '<button type="button" class="btn-primary title-start" data-action="tut-start">はじめる</button>'+
         '</div>'+
-        '<p class="credit">© 2026 Shimabin ・ ver.187　<button type="button" class="privacy-link" data-action="privacy">プライバシー</button></p>'+
+        '<p class="credit">© 2026 Shimabin ・ ver.194　<button type="button" class="privacy-link" data-action="privacy">プライバシー</button></p>'+
       '</div>';
   }
   var titleLeaving = false;
@@ -9407,7 +9758,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     try{ var _bev = state.currentEvent; document.body.classList.toggle('binoc-on', state.phase==='event' && !!_bev && _bev.type==='binoculars' && !_bev.chase); }catch(_e){}
     var _st = document.getElementById('stage'); var _keep = _st ? _st.scrollTop : 0, _ph = render._ph; render._ph = state.phase;
     var appEl = document.getElementById('app');
-    if(appEl){ appEl.classList.toggle('in-action', state.phase==='event'); appEl.setAttribute('data-ev', (state.phase==='event' && state.currentEvent) ? state.currentEvent.type : ''); appEl.setAttribute('data-adv', (state.currentEvent && state.currentEvent.adv) ? '1' : '0'); appEl.classList.toggle('at-dock', state.phase==='dock'); appEl.classList.toggle('at-result', state.phase==='result' && state.outcome==='arrived'); appEl.classList.toggle('at-home', state.phase==='home' || state.phase==='prologue'); appEl.classList.toggle('at-sea', state.phase==='sailing' || state.phase==='event' || state.phase==='intro'); appEl.classList.toggle('on-title', state.phase==='title' || state.phase==='home' || state.phase==='titles' || state.phase==='island' || state.phase==='drills' || state.phase==='shipyard' || state.phase==='prologue'); appEl.classList.toggle('drilling', !!state.drill); appEl.classList.toggle('story', !!state.story); appEl.classList.toggle('practice', !!state.practice); appEl.classList.toggle('tut-dusk', tutPending() && ['sailing','event','intro','dock','result'].indexOf(state.phase)>-1); appEl.classList.toggle('wx-storm', !!state.rainOn && !state.drill && !state.practice && (state.phase==='sailing' || state.phase==='event')); }
+    if(appEl){ appEl.classList.toggle('in-action', state.phase==='event'); appEl.setAttribute('data-ev', (state.phase==='event' && state.currentEvent) ? state.currentEvent.type : ''); appEl.setAttribute('data-adv', (state.currentEvent && state.currentEvent.adv) ? '1' : '0'); appEl.classList.toggle('at-dock', state.phase==='dock'); appEl.classList.toggle('at-result', state.phase==='result' && state.outcome==='arrived'); appEl.classList.toggle('at-home', state.phase==='home' || state.phase==='prologue' || state.phase==='map'); appEl.classList.toggle('at-sea', state.phase==='sailing' || state.phase==='event' || state.phase==='intro'); appEl.classList.toggle('on-title', state.phase==='title' || state.phase==='home' || state.phase==='map' || state.phase==='titles' || state.phase==='island' || state.phase==='drills' || state.phase==='shipyard' || state.phase==='prologue'); appEl.classList.toggle('drilling', !!state.drill); appEl.classList.toggle('story', !!state.story); appEl.classList.toggle('practice', !!state.practice); appEl.classList.toggle('tut-dusk', tutPending() && ['sailing','event','intro','dock','result'].indexOf(state.phase)>-1); appEl.classList.toggle('wx-storm', !!state.rainOn && !state.drill && !state.practice && (state.phase==='sailing' || state.phase==='event')); }
     measureOverlays();
     renderGauges();
     if(state.phase==='dock') renderDock();
@@ -9416,10 +9767,12 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     else if(state.phase==='shipyard') renderShipyard();
     else if(state.phase==='title') renderTitle();
     else if(state.phase==='home') renderHome();
+    else if(state.phase==='map') renderMap();
     else if(state.phase==='titles') renderTitles();
     else if(state.phase==='drills') renderDrills();
     else if(state.phase==='island') renderIsland();
     else if(state.phase==='prologue') renderPrologue();
+    renderTabs();
     if(state.phase!=='intro') removeIntro();
     measureOverlays();
     scaleEventScene();
@@ -11181,8 +11534,12 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
       }
       ev.count++;
       if(ev.count>=ev.target){
+        // ver.192 最後の岩礁も、船の横を通りすぎるのを見せてから成功にする
         clearTimeout(eventTimeoutId); eventTimeoutId=null;
-        resolveEvent(true);
+        ev.resolving = true;
+        var lastBerg = document.querySelector('.deck-scene .iceberg-obj'); if(lastBerg) lastBerg.style.visibility = 'hidden';
+        if(dodged) showIcebergDodged(dodged);
+        setTimeout(function(){ if(state.currentEvent===ev){ ev.resolving = false; resolveEvent(true); } }, 1150);
       } else {
         ev.lane = ICEBERG_LANES[ev.sequence[ev.count]];
         // Each iceberg in the sequence gets its own full grace period,
@@ -12203,6 +12560,14 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     else if(action==='sale-next') saleNext();
     else if(action==='sale-restart') saleRestart();
     else if(action==='home-load'){ if(state.phase==='home'){ state.phase='dock'; render(); } }
+    else if(action==='home-map') openMap();
+    else if(action==='map-load'){ if(state.phase==='map'){ state.phase='dock'; render(); } }
+    else if(action==='map-center'){ if(MAPV) MAPV.center(); }
+    else if(action==='home-fleet'){ if(state.phase==='home') openFleet(); }
+    else if(action==='fleet-close') closeFleet();
+    else if(action==='fleet-pick') fleetPick(el.getAttribute('data-id'));
+    else if(action==='noop'){}
+    else if(action.indexOf('tab-')===0) tabGo(action.slice(4));
     else if(action==='oa-test'){ oaToggle(); }
     else if(action==='home-titles'){ if(state.phase==='home'){ state.phase='titles'; render(); } }
     else if(action==='switch-ship') switchShipAtDock(el.getAttribute('data-id'));
@@ -12210,7 +12575,7 @@ svg.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;over
     else if(action==='buy-ship') buyShip(el.getAttribute('data-id'));
     else if(action==='select-ship') selectShip(el.getAttribute('data-id'));
     else if(action==='reveal-switch'){ var rid = el.getAttribute('data-id'); closeShipReveal(); selectShip(rid); captainToast('「'+(SHIPS.filter(function(x){return x.id===rid;})[0]||{}).name+'」に乗り換えた！<br>さっそく荷物を積んでみよう', 3200); }
-    else if(action==='reveal-close'){ closeShipReveal(); captainToast('積み込み画面の「変更」から、いつでも乗り換えられるぞ', 3200); }
+    else if(action==='reveal-close'){ closeShipReveal(); captainToast('ホームの「船」から、いつでも乗り換えられるぞ', 3200); }
     else if(action==='unlock-ok') unlockClose(false);
     else if(action==='unlock-isl') unlockClose(true);
     else if(action==='home-island') openIsland();
